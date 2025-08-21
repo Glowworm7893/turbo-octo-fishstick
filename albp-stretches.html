@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Guide to Lower Back Pain Relief</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Calming Neutrals -->
+    <!-- Application Structure Plan: The application is structured into four main, easily navigable thematic sections: 'Get Started' (core principles), 'Daily Routine' (10-15 min), 'Quick Relief' (5 min), and 'Lifestyle & Prevention'. This task-oriented design allows users to directly access the information most relevant to their immediate needs (e.g., finding a quick stretch vs. reading about prevention) rather than scrolling through a long document. Navigation is handled by a sticky header, ensuring constant access to all sections. The core interaction is the visual exercise explorer, which presents each stretch as an interactive card, making the routines easy to follow and less intimidating than a wall of text. This structure was chosen for its superior usability and clarity, empowering the user to take control of their recovery journey. -->
+    <!-- Visualization & Content Choices: Report Info: The guide details principles, exercises, and lifestyle tips for acute back pain. -> Goal: Inform, Organize, Guide. -> Viz/Presentation Method: Interactive cards for exercises, tabbed sections for routines, and icon-supported lists for key principles and tips. -> Interaction: Users click on navigation links to smoothly scroll to sections. Exercise cards can be clicked to reveal detailed instructions, keeping the main view clean. -> Justification: This approach breaks down dense information into digestible, visually organized chunks. Interactive cards encourage exploration and focus, which is more effective for learning physical movements than static text. The structure supports both in-depth learning and quick reference. -> Library/Method: Vanilla JavaScript for navigation and interactivity, Tailwind CSS for layout and styling. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .active-nav {
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-blue-600">Back Health Guide</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#start" class="nav-link text-gray-600 hover:text-blue-600 pb-1 active-nav">Get Started</a>
+                <a href="#daily-routine" class="nav-link text-gray-600 hover:text-blue-600 pb-1">Daily Routine</a>
+                <a href="#quick-routine" class="nav-link text-gray-600 hover:text-blue-600 pb-1">Quick Relief</a>
+                <a href="#prevention" class="nav-link text-gray-600 hover:text-blue-600 pb-1">Lifestyle & Prevention</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 focus:outline-none">
+                <span class="text-2xl">☰</span>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#start" class="block py-2 text-gray-600 hover:text-blue-600">Get Started</a>
+            <a href="#daily-routine" class="block py-2 text-gray-600 hover:text-blue-600">Daily Routine</a>
+            <a href="#quick-routine" class="block py-2 text-gray-600 hover:text-blue-600">Quick Relief</a>
+            <a href="#prevention" class="block py-2 text-gray-600 hover:text-blue-600">Lifestyle & Prevention</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6 md:p-8">
+
+        <section id="start" class="my-12">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">A Gentle Path to a Healthier Back</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">This guide provides a safe, medically-informed approach to managing acute lower back pain through gentle stretching and mobility. Your journey to relief is a marathon, not a sprint. Always consult a healthcare professional before starting.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3 flex items-center"><span class="text-2xl mr-3">👂</span> Listen to Your Body</h3>
+                    <p class="text-gray-600">A stretch should feel like mild tension, not sharp pain. If you feel sharp, sudden, or increasing pain, stop immediately. Pushing through pain can worsen your condition.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3 flex items-center"><span class="text-2xl mr-3">🌬️</span> Breathe and Warm-Up</h3>
+                    <p class="text-gray-600">Always warm up for 3-5 minutes with a gentle walk. Breathe deeply during stretches: inhale before, and exhale slowly as you hold the stretch. This relaxes muscles and improves flexibility.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2 lg:col-span-1">
+                    <h3 class="text-xl font-semibold text-red-700 mb-3 flex items-center"><span class="text-2xl mr-3">🚫</span> Exercises to Avoid</h3>
+                    <p class="text-gray-600">During the acute phase, avoid movements like <strong>Superman Extensions, Sit-ups, Double Leg Raises, and Standing Toe Touches</strong> as they can place excessive strain on the lumbar spine.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="daily-routine" class="my-16 scroll-mt-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The Daily 10-15 Minute Routine</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Perform this gentle, floor-based sequence once or twice daily to manage discomfort, reduce tension, and promote healing. Click on each exercise to see the instructions.</p>
+            </div>
+            <div id="daily-routine-container" class="space-y-4"></div>
+        </section>
+
+        <section id="quick-routine" class="my-16 scroll-mt-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The 5-Minute "As-Needed" Routine</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Use this shortened routine for quick relief during a work break or whenever you feel tension building. These movements are accessible and require minimal space.</p>
+            </div>
+            <div id="quick-routine-container" class="space-y-4"></div>
+        </section>
+
+        <section id="prevention" class="my-16 scroll-mt-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Lifestyle & Prevention</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Long-term relief involves more than stretching. Adopting healthy habits for posture, lifting, and daily movement is key to building a resilient spine.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Ergonomics & Posture</h3>
+                    <ul class="space-y-2 text-gray-600 list-disc list-inside">
+                        <li>Sit with feet flat, knees at a 90-degree angle.</li>
+                        <li>Use lumbar support to maintain your back's natural curve.</li>
+                        <li>Position your monitor at eye level.</li>
+                        <li>Take breaks to stand and walk every 30-60 minutes.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Safe Lifting Techniques</h3>
+                     <ul class="space-y-2 text-gray-600 list-disc list-inside">
+                        <li>Stand close to the object, feet shoulder-width apart.</li>
+                        <li>Squat down, keeping your back straight.</li>
+                        <li>Lift with your legs, not your back.</li>
+                        <li>Keep the load close to your body.</li>
+                        <li>Turn by moving your feet, not twisting your torso.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-semibold text-red-700 mb-3">When to Seek Help</h3>
+                    <p class="text-gray-600 mb-2">Consult a doctor if you experience:</p>
+                    <ul class="space-y-2 text-gray-600 list-disc list-inside">
+                        <li>Pain that worsens or spreads to your legs.</li>
+                        <li>Pain medication is no longer effective.</li>
+                        <li>Pain begins to interfere with daily activities.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-4 text-center">
+            <p>&copy; 2024 Back Health Interactive Guide. This information is for educational purposes and is not a substitute for professional medical advice.</p>
+        </div>
+    </footer>
+
+    <script>
+        const exercises = [
+            {
+                name: "Gentle Knee-to-Chest",
+                purpose: "Lengthens the lower back & promotes relaxation.",
+                time: "30-60s per leg, 2-4 reps",
+                instructions: "Lie on your back with knees bent. Gently pull one knee toward your chest until you feel a comfortable stretch. Keep the other foot flat on the floor. For a deeper stretch, straighten the non-stretching leg.",
+                isDaily: true,
+                isQuick: true
+            },
+            {
+                name: "Pelvic Tilt",
+                purpose: "Activates and strengthens core muscles.",
+                time: "Hold 5-10s, 5-10 reps",
+                instructions: "Lie on your back, knees bent. Gently flatten your lower back against the floor by tightening your stomach muscles and tilting your pelvis backward. Hold, then release. Your lower back should not leave the floor.",
+                isDaily: true,
+                isQuick: false
+            },
+            {
+                name: "Cat-Cow",
+                purpose: "Mobilizes the spine & builds core strength.",
+                time: "1-2 minutes of fluid movement",
+                instructions: "Start on all fours. Inhale as you drop your belly and look up (Cow). Exhale as you round your spine toward the ceiling and tuck your chin (Cat). Move smoothly with your breath.",
+                isDaily: true,
+                isQuick: false
+            },
+            {
+                name: "Supine Lower Trunk Rotation",
+                purpose: "Stretches the lower back & increases flexibility.",
+                time: "Hold 30s per side, 2-3 reps",
+                instructions: "Lie on your back with knees bent and arms out to a 'T'. Keeping your shoulders on the floor, slowly roll both knees to one side. Hold the gentle stretch, then return to center and repeat on the other side.",
+                isDaily: true,
+                isQuick: false
+            },
+            {
+                name: "Child's Pose",
+                purpose: "Relieves tension in the lumbar spine & hips.",
+                time: "Hold up to 1 minute",
+                instructions: "Start on your hands and knees. Sit back on your heels, reaching your arms forward and resting your forehead on the floor. Breathe deeply to release tension.",
+                isDaily: true,
+                isQuick: false
+            },
+            {
+                name: "Standing Pelvic Tilt",
+                purpose: "Activates the core for spinal support.",
+                time: "Hold 5s, 5-10 reps",
+                instructions: "Stand with your back against a wall, feet slightly forward. Press your lower back into the wall by engaging your abdominal muscles. Hold and then release. This is great for an office environment.",
+                isDaily: false,
+                isQuick: true
+            },
+            {
+                name: "Supported Cat-Cow",
+                purpose: "Releases tension from a hunched posture.",
+                time: "Flow for 1-2 minutes",
+                instructions: "Stand facing a desk or counter and place your hands on it. Inhale as you drop your belly and look forward. Exhale as you round your spine. This modification is perfect for a quick break from sitting.",
+                isDaily: false,
+                isQuick: true
+            }
+        ];
+
+        function createExerciseCard(exercise) {
+            return `
+                <div class="exercise-card bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden cursor-pointer transition-shadow hover:shadow-lg">
+                    <div class="p-4 flex justify-between items-center">
+                        <div>
+                            <h4 class="text-lg font-semibold text-blue-800">${exercise.name}</h4>
+                            <p class="text-sm text-gray-500">${exercise.purpose}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-gray-700">${exercise.time}</p>
+                            <span class="text-blue-500 text-2xl transform transition-transform duration-300">▼</span>
+                        </div>
+                    </div>
+                    <div class="exercise-details hidden p-4 border-t border-gray-200 bg-blue-50/50">
+                        <p class="text-gray-700">${exercise.instructions}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const dailyContainer = document.getElementById('daily-routine-container');
+            const quickContainer = document.getElementById('quick-routine-container');
+
+            exercises.forEach(ex => {
+                if (ex.isDaily) {
+                    dailyContainer.innerHTML += createExerciseCard(ex);
+                }
+                if (ex.isQuick) {
+                    quickContainer.innerHTML += createExerciseCard(ex);
+                }
+            });
+
+            document.querySelectorAll('.exercise-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const details = card.querySelector('.exercise-details');
+                    const arrow = card.querySelector('span');
+                    details.classList.toggle('hidden');
+                    arrow.classList.toggle('rotate-180');
+                });
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active-nav');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active-nav');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
